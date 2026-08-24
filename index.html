@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TORNADO Academy — المنصة الاحترافية لتعليم سوفت وير وذواكر الهواتف المحمولة." />
+  <meta name="theme-color" content="#0b0f0b" />
+  <title>TORNADO Academy · برمج. احترف.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #080c08;
+      --bg2: #0e130e;
+      --surface: #121a12;
+      --surface2: #1a241a;
+      --line: #263026;
+      --text: #f0f7ef;
+      --muted: #95a895;
+      --accent: #00f78a;
+      --accent2: #00cb6e;
+      --accent-glow: rgba(0, 247, 138, 0.25);
+      --danger: #ff6b6b;
+      --warning: #ffc857;
+      --info: #5db0ff;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max: 1300px;
+      --nav: 80px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: 0.4s var(--ease);
+    }
+    html[data-theme="light"] {
+      --bg: #f0f7ef;
+      --bg2: #e4ede3;
+      --surface: #ffffff;
+      --surface2: #f3f9f2;
+      --line: #d0dfce;
+      --text: #0b140b;
+      --muted: #4f6a4f;
+      --accent: #00a85a;
+      --accent2: #008e4b;
+      --accent-glow: rgba(0, 168, 90, 0.2);
+      --shadow: 0 30px 70px rgba(30, 60, 30, 0.08);
+    }
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      background-image: radial-gradient(900px circle at 80% -10%, var(--accent-glow), transparent 60%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.2s;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 12px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 24px var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    html[dir="ltr"] .eyebrow::before {
+      margin-left: 0;
+      margin-right: 8px;
+    }
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+    .section-head h2 {
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 12px 0 16px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 640px;
+    }
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border: 1px solid var(--line);
+      border-radius: 60px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #03150b;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn.primary:hover {
+      background: var(--accent2);
+      border-color: var(--accent2);
+      box-shadow: 0 12px 40px var(--accent-glow);
+    }
+    .btn.ghost {
+      background: transparent;
+    }
+    .btn.small {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 60px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid var(--line);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge.green {
+      color: var(--accent);
+      border-color: rgba(0, 247, 138, 0.3);
+      background: rgba(0, 247, 138, 0.08);
+    }
+    .badge.red {
+      color: var(--danger);
+      background: rgba(255, 107, 107, 0.08);
+    }
+    .badge.amber {
+      color: var(--warning);
+      background: rgba(255, 200, 87, 0.08);
+    }
+    .badge.blue {
+      color: var(--info);
+      background: rgba(93, 176, 255, 0.08);
+    }
+    .progress {
+      height: 6px;
+      border-radius: 60px;
+      background: var(--bg2);
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 60px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-sm {
+      width: 20px;
+      height: 20px;
+    }
+    .icon-lg {
+      width: 32px;
+      height: 32px;
+    }
+    .icon-accent {
+      stroke: var(--accent);
+    }
+    .icon-muted {
+      stroke: var(--muted);
+    }
+
+    /* ---------- INTRO OVERLAY ---------- */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s var(--ease), visibility 1.2s var(--ease);
+      pointer-events: none;
+    }
+    #introOverlay.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .intro-logo {
+      font-size: clamp(60px, 12vw, 130px);
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .intro-logo span {
+      color: var(--accent);
+      text-shadow: 0 0 80px var(--accent-glow);
+    }
+    .intro-sub {
+      margin-top: 20px;
+      font-size: 18px;
+      color: var(--muted);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 300;
+      opacity: 0.7;
+    }
+    .intro-loader {
+      margin-top: 40px;
+      width: 60px;
+      height: 60px;
+      border: 3px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: var(--nav);
+      background: rgba(8, 12, 8, 0.55);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid transparent;
+      transition: var(--transition);
+    }
+    html[data-theme="light"] .nav {
+      background: rgba(240, 247, 239, 0.7);
+    }
+    .nav.scrolled {
+      border-bottom-color: var(--line);
+      background: rgba(8, 12, 8, 0.8);
+    }
+    html[data-theme="light"] .nav.scrolled {
+      background: rgba(240, 247, 239, 0.85);
+    }
+    .nav .inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 22px;
+      background: var(--accent);
+      animation: blink 1.2s step-end infinite;
+      border-radius: 2px;
+    }
+    @keyframes blink {
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0;
+      }
+    }
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .navlinks a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+    }
+    .navlinks a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+    .navlinks a:hover {
+      color: var(--text);
+    }
+    .navlinks a:hover::after {
+      width: 100%;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 60px;
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface2);
+      transform: scale(1.05);
+    }
+    .lang-btn {
+      min-width: 44px;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 60px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .lang-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .lang-btn .lang-ar {
+      display: inline;
+    }
+    .lang-btn .lang-en {
+      display: none;
+    }
+    html[dir="ltr"] .lang-btn .lang-en {
+      display: inline;
+    }
+    html[dir="ltr"] .lang-btn .lang-ar {
+      display: none;
+    }
+    .menu-btn {
+      display: none;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 160px 0 80px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(46px, 6.8vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin: 18px 0 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      text-shadow: 0 0 50px var(--accent-glow);
+    }
+    .hero .lead {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+      justify-content: center;
+    }
+    .stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+    }
+    .stat span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* ---------- TRUST ---------- */
+    .trust {
+      border-block: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .trust-row span {
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+    .trust-row span:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    /* ---------- FEATURES ---------- */
+    .features {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .feature {
+      padding: 32px 24px;
+    }
+    .feature .num {
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      opacity: 0.7;
+    }
+    .feature h3 {
+      margin: 18px 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .feature p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ---------- CATEGORIES ---------- */
+    .categories {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .category {
+      padding: 24px 12px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: var(--transition);
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .category:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .category .icon {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 10px;
+      display: block;
+      stroke: var(--accent);
+    }
+    .category span {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ---------- BUNDLES ---------- */
+    .bundle-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .bundle-card {
+      padding: 32px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .bundle-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+    }
+    .bundle-card .level-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 60px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .bundle-card .level-badge.beginner {
+      background: rgba(0, 247, 138, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 247, 138, 0.2);
+    }
+    .bundle-card .level-badge.intermediate {
+      background: rgba(93, 176, 255, 0.12);
+      color: var(--info);
+      border: 1px solid rgba(93, 176, 255, 0.2);
+    }
+    .bundle-card .level-badge.advanced {
+      background: rgba(255, 107, 107, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(255, 107, 107, 0.2);
+    }
+    .bundle-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 8px 0 12px;
+    }
+    .bundle-card .bundle-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .bundle-card .course-count {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .bundle-card .course-count strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .bundle-card .price-tag {
+      font-size: 28px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .bundle-card .price-tag small {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .bundle-card .course-list {
+      text-align: right;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px 0;
+    }
+    .bundle-card .course-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bundle-card .course-list li:last-child {
+      border-bottom: none;
+    }
+    .bundle-card .course-list li::before {
+      content: '▸';
+      color: var(--accent);
+      font-weight: 700;
+    }
+    html[dir="ltr"] .bundle-card .course-list {
+      text-align: left;
+    }
+
+    /* ---------- INSTRUCTORS ---------- */
+    .instructors {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .instructor {
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg2);
+      border: 2px solid var(--line);
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+    .instructor h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .instructor p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .testimonials {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .quote {
+      padding: 30px 28px;
+    }
+    .quote p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .quote footer {
+      margin-top: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ---------- PRICING ---------- */
+    .pricing {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+    .plan {
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan.featured {
+      border-color: var(--accent);
+      box-shadow: 0 30px 80px var(--accent-glow);
+    }
+    .plan .popular {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+    }
+    html[dir="ltr"] .plan .popular {
+      left: auto;
+      right: 18px;
+    }
+    .plan h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .amount {
+      font-size: 44px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      margin: 16px 0 8px;
+    }
+    .amount small {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--muted);
+      font-family: inherit;
+    }
+    .plan ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 30px;
+      flex: 1;
+    }
+    .plan li {
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .plan li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 0;
+    }
+    .faq-q {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 17px;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+    .faq-q:hover {
+      color: var(--accent);
+    }
+    .faq-q span {
+      font-size: 24px;
+      transition: var(--transition);
+      color: var(--muted);
+    }
+    .faq-item.open .faq-q span {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s var(--ease);
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a {
+      max-height: 200px;
+    }
+    .faq-a p {
+      padding: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      padding: 60px 56px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, var(--surface), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      backdrop-filter: blur(8px);
+    }
+    .cta h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .cta p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      grid-template-columns: 2fr repeat(3, 1fr);
+    }
+    footer h4 {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    footer a {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 5px 0;
+      transition: var(--transition);
+    }
+    footer a:hover {
+      color: var(--accent);
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ---------- AUTH MODAL ---------- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 500;
+    }
+    .overlay.open {
+      display: flex;
+    }
+    .modal {
+      width: min(480px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      animation: modalIn 0.4s var(--ease);
+    }
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .modal-head h3 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-size: 20px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .close:hover {
+      border-color: var(--accent);
+      transform: rotate(90deg);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 60px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .tab {
+      padding: 12px;
+      border: 0;
+      background: transparent;
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition);
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #03150b;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 60px;
+      background: var(--bg2);
+      color: var(--text);
+      outline: 0;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .modal .btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+      text-align: center;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- DASHBOARD ---------- */
+    #dashboard {
+      display: none;
+      min-height: 100vh;
+      padding: 20px 0 40px;
+    }
+    .dash-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      height: calc(100vh - 60px);
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .side-link:hover,
+    .side-link.active {
+      background: var(--bg2);
+      color: var(--text);
+    }
+    .side-link.active {
+      color: var(--accent);
+    }
+    .dash-main {
+      min-width: 0;
+    }
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dash-head h1 {
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .dash-stats {
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 24px;
+    }
+    .dash-stat {
+      padding: 24px 20px;
+    }
+    .dash-stat span {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dash-stat strong {
+      display: block;
+      font-size: 30px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 8px;
+    }
+    .dash-columns {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .panel {
+      padding: 24px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .panel h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .learning {
+      display: grid;
+      gap: 16px;
+    }
+    .learning-item {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .course-icon {
+      height: 50px;
+      width: 56px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .learning-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .learning-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .learning-item .pct {
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+    .activity {
+      display: grid;
+      gap: 0;
+    }
+    .activity-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .activity-row span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .hidden-panel {
+      display: none;
+    }
+    .hidden-panel.active {
+      display: block;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast-wrap {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      display: grid;
+      gap: 12px;
+      width: min(380px, calc(100% - 48px));
+    }
+    html[dir="ltr"] .toast-wrap {
+      right: auto;
+      left: 24px;
+    }
+    .toast {
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      animation: toastIn 0.35s var(--ease);
+      font-size: 14px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1100px) {
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .categories {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bundle-grid,
+      .pricing,
+      .testimonials {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .instructors {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dash-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 820px) {
+      .navlinks {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .dash-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: relative;
+        top: auto;
+        height: auto;
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 12px 8px;
+        flex-wrap: nowrap;
+      }
+      .sidebar .brand {
+        display: none;
+      }
+      .dash-columns {
+        grid-template-columns: 1fr;
+      }
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 620px) {
+      .container {
+        width: min(var(--max), calc(100% - 24px));
+      }
+      .section {
+        padding: 70px 0;
+      }
+      .hero {
+        padding-top: 120px;
+      }
+      .features,
+      .categories,
+      .bundle-grid,
+      .pricing,
+      .testimonials,
+      .instructors {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        gap: 24px;
+      }
+      .hero h1 {
+        font-size: 38px;
+      }
+      .nav-actions .login,
+      .nav-actions .signup {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .dash-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO OVERLAY -->
+  <div id="introOverlay">
+    <div class="intro-logo">TORNADO<span>_</span></div>
+    <div class="intro-sub">Academy · Mobile Software &amp; Memory</div>
+    <div class="intro-loader"></div>
+  </div>
+
+  <!-- PUBLIC SITE -->
+  <div id="publicSite">
+
+    <!-- NAV -->
+    <header class="nav" id="nav">
+      <div class="container inner">
+        <a href="#home" class="brand">TORNADO<span class="cursor"></span></a>
+        <nav class="navlinks">
+          <a href="#features" data-key="المميزات">المميزات</a>
+          <a href="#courses" data-key="الكورسات">الكورسات</a>
+          <a href="#instructors" data-key="المدربون">المدربون</a>
+          <a href="#pricing" data-key="الاشتراكات">الاشتراكات</a>
+          <a href="#faq" data-key="الأسئلة الشائعة">الأسئلة الشائعة</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="lang-btn" id="langBtn" aria-label="Switch language">
+            <span class="lang-en">AR</span>
+            <span class="lang-ar">EN</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+          <button class="btn ghost small login" data-key="تسجيل الدخول" onclick="openAuth('login')">تسجيل الدخول</button>
+          <button class="btn primary small signup" data-key="ابدأ الآن" onclick="openAuth('signup')">ابدأ الآن</button>
+          <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-key="منصة تعليم سوفت وير وذواكر الهواتف">منصة تعليم سوفت وير وذواكر الهواتف</span>
+          <h1><span data-key="اتعلمها">اتعلمها</span> <em data-key="بسهولة">بسهولة</em>.<br /><span data-key="اتعلمها">اتعلمها</span> <em data-key="ببساطة">ببساطة</em>.</h1>
+          <p class="lead" data-key="أكاديمية احترافية مخصصة لتعليم سوفت وير المحمول، برمجة ذواكر eMMC وUFS، نقاط ISP، وتخطي الحمايات وإعادة إحياء الهواتف الميتة بأحدث الأدوات والبوكسات.">أكاديمية احترافية مخصصة لتعليم سوفت وير المحمول، برمجة ذواكر eMMC وUFS، نقاط ISP، وتخطي الحمايات وإعادة إحياء الهواتف الميتة بأحدث الأدوات والبوكسات.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-key="ابدأ التعلم الآن ←" onclick="openAuth('signup')">ابدأ التعلم الآن ←</button>
+            <a class="btn" href="#courses" data-key="استكشف الكورسات">استكشف الكورسات</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>15K+</strong><span data-key="فني متعلم">فني متعلم</span></div>
+            <div class="stat"><strong>45+</strong><span data-key="كورس عملي">كورس عملي</span></div>
+            <div class="stat"><strong>98%</strong><span data-key="نسبة النجاح">نسبة النجاح</span></div>
+            <div class="stat"><strong>24/7</strong><span data-key="دعم فني">دعم فني</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust">
+      <div class="container trust-row">
+        <span data-key="برمجة ذواكر احترافية">برمجة ذواكر احترافية</span>
+        <span data-key="تطبيق عملي على البوردة">تطبيق عملي على البوردة</span>
+        <span data-key="متابعة الفنيين">متابعة الفنيين</span>
+        <span data-key="شهادات معتمدة">شهادات معتمدة</span>
+        <span data-key="تحديثات مستمرة للأدوات">تحديثات مستمرة للأدوات</span>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-key="إمكانيات الأكاديمية">إمكانيات الأكاديمية</span>
+          <h2 data-key="كل ما يحتاجه فني السوفت وير والذواكر.">كل ما يحتاجه فني السوفت وير والذواكر.</h2>
+          <p data-key="تم تصميم المنصة لتغطي التطبيق العملي الكامل من الأساسيات وحتى أعقد عمليات برمجة الذواكر وتبديل الأيسيهات.">تم تصميم المنصة لتغطي التطبيق العملي الكامل من الأساسيات وحتى أعقد عمليات برمجة الذواكر وتبديل الأيسيهات.</p>
+        </div>
+        <div class="grid features">
+          <article class="card feature">
+            <span class="num">01 / LEARN</span>
+            <h3 data-key="مسارات تعلم منظمة">مسارات تعلم منظمة</h3>
+            <p data-key="دروس مصورة خطوة بخطوة لشرح الثغرات، البوكسات، والتفليش وبرمجة الذواكر بدون التعقيدات النظرية.">دروس مصورة خطوة بخطوة لشرح الثغرات، البوكسات، والتفليش وبرمجة الذواكر بدون التعقيدات النظرية.</p>
+          </article>
+          <article class="card feature">
+            <span class="num">02 / HARDWARE</span>
+            <h3 data-key="توصيل وتلحيم ISP">توصيل وتلحيم ISP</h3>
+            <p data-key="الشرح المجهري الدقيق لتوصيل نقاط CLK, CMD, DAT0 مع ضبط الفولتيات بأمان لمنع تلف البوردة.">الشرح المجهري الدقيق لتوصيل نقاط CLK, CMD, DAT0 مع ضبط الفولتيات بأمان لمنع تلف البوردة.</p>
+          </article>
+          <article class="card feature">
+            <span class="num">03 / MEMORY</span>
+            <h3 data-key="إصلاح صحة الذواكر">إصلاح صحة الذواكر</h3>
+            <p data-key="طرق معالجة Urgent وNormal لـ eMMC وتعديل مساحات اللوجيك وتغيير الـ LUNs لذواكر UFS.">طرق معالجة Urgent وNormal لـ eMMC وتعديل مساحات اللوجيك وتغيير الـ LUNs لذواكر UFS.</p>
+          </article>
+          <article class="card feature">
+            <span class="num">04 / RECOVERY</span>
+            <h3 data-key="إحياء الهواتف الميتة">إحياء الهواتف الميتة</h3>
+            <p data-key="تشخيص أسباب الموت بعد التفليش الخاطئ وتمرير Eng Firmware واستعادة منطقة الحماية NVRAM/EFS.">تشخيص أسباب الموت بعد التفليش الخاطئ وتمرير Eng Firmware واستعادة منطقة الحماية NVRAM/EFS.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-key="استكشف">استكشف</span>
+          <h2 data-key="تصفح حسب تصنيف الصيانة.">تصفح حسب تصنيف الصيانة.</h2>
+        </div>
+        <div class="grid categories">
+          <button class="category" onclick="filterCategory('سوفت وير وتفليش')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span data-key="سوفت وير وتفليش">سوفت وير وتفليش</span>
+          </button>
+          <button class="category" onclick="filterCategory('ذواكر eMMC')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+            <span data-key="ذواكر eMMC">ذواكر eMMC</span>
+          </button>
+          <button class="category" onclick="filterCategory('ذواكر UFS')">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span data-key="ذواكر UFS">ذواكر UFS</span>
+          </button>
+          <button class="category" onclick="filterCategory('لحام وتوصيل ISP')">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.65.65a2 2 0 0 0 2.83 0l.65-.65a2 2 0 0 1 2.83 0l.65.65a2 2 0 0 0 2.83 0l.65-.65a2 2 0 0 1 2.83 0l.65.65a2 2 0 0 0 2.83 0z"/></svg>
+            <span data-key="لحام وتوصيل ISP">لحام وتوصيل ISP</span>
+          </button>
+          <button class="category" onclick="filterCategory('فك التشفير والحمايات')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-key="فك الحمايات وFRP">فك الحمايات وFRP</span>
+          </button>
+          <button class="category" onclick="filterCategory('البوكسات والدونجلات')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span data-key="البوكسات والدونجلات">البوكسات والدونجلات</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES BUNDLES -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-key="الكورسات">الكورسات</span>
+          <h2 data-key="اختر مستواك وابدأ رحلة الاحتراف.">اختر مستواك وابدأ رحلة الاحتراف.</h2>
+          <p data-key="كل المستويات في مسار واحد متكامل — من الأساسيات إلى الاحتراف الكامل.">كل المستويات في مسار واحد متكامل — من الأساسيات إلى الاحتراف الكامل.</p>
+        </div>
+        <div class="grid bundle-grid" id="bundleGrid">
+          <div class="card bundle-card" id="bundle-beginner">
+            <div class="level-badge beginner" data-key="مبتدأ">مبتدأ</div>
+            <h3 data-key="مسار المبتدئين">مسار المبتدئين</h3>
+            <div class="bundle-desc" data-key="تعلم الأساسيات من الصفر — التفليش، التعريفات، FRP، وقراءة الذواكر.">تعلم الأساسيات من الصفر — التفليش، التعريفات، FRP، وقراءة الذواكر.</div>
+            <div class="course-count"><strong>4</strong> <span data-key="كورس متكامل">كورس متكامل</span></div>
+            <div class="price-tag">$99 <small data-key="للحزمة كاملة">للحزمة كاملة</small></div>
+            <ul class="course-list" id="beginnerList"></ul>
+            <button class="btn primary" onclick="enrollBundle('beginner')" data-key="ابدأ التعلم">ابدأ التعلم</button>
+          </div>
+          <div class="card bundle-card" id="bundle-intermediate">
+            <div class="level-badge intermediate" data-key="متوسط">متوسط</div>
+            <h3 data-key="مسار المتوسطين">مسار المتوسطين</h3>
+            <div class="bundle-desc" data-key="تطوير المهارات — برمجة eMMC، توصيل ISP، وإحياء الأجهزة الميتة.">تطوير المهارات — برمجة eMMC، توصيل ISP، وإحياء الأجهزة الميتة.</div>
+            <div class="course-count"><strong>4</strong> <span data-key="كورس متكامل">كورس متكامل</span></div>
+            <div class="price-tag">$149 <small data-key="للحزمة كاملة">للحزمة كاملة</small></div>
+            <ul class="course-list" id="intermediateList"></ul>
+            <button class="btn primary" onclick="enrollBundle('intermediate')" data-key="ابدأ التعلم">ابدأ التعلم</button>
+          </div>
+          <div class="card bundle-card" id="bundle-advanced">
+            <div class="level-badge advanced" data-key="احترافي">احترافي</div>
+            <h3 data-key="مسار المحترفين">مسار المحترفين</h3>
+            <div class="bundle-desc" data-key="أعلى المستويات — UFS، شبلنة، NVRAM، وأجهزة الآيفون.">أعلى المستويات — UFS، شبلنة، NVRAM، وأجهزة الآيفون.</div>
+            <div class="course-count"><strong>4</strong> <span data-key="كورس متكامل">كورس متكامل</span></div>
+            <div class="price-tag">$199 <small data-key="للحزمة كاملة">للحزمة كاملة</small></div>
+            <ul class="course-list" id="advancedList"></ul>
+            <button class="btn primary" onclick="enrollBundle('advanced')" data-key="ابدأ التعلم">ابدأ التعلم</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTORS -->
+    <section class="section" id="instructors">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-key="المدربون">المدربون</span>
+          <h2 data-key="تعلّم من مهندسين يمارسون المهنة يوميًا.">تعلّم من مهندسين يمارسون المهنة يوميًا.</h2>
+        </div>
+        <div class="grid instructors">
+          <article class="card instructor"><div class="avatar">AK</div><h3>م. علي خالد</h3><p data-key="خبير برمجة ذواكر UFS & eMMC">خبير برمجة ذواكر UFS &amp; eMMC</p></article>
+          <article class="card instructor"><div class="avatar">mo</div><h3>م. محمد </h3><p data-key="خبير سوفت وير وبوكسات GSM">خبير سوفت وير وبوكسات GSM</p></article>
+          <article class="card instructor"><div class="avatar">zy</div><h3>م.  زياد</h3><p data-key="مهندس صيانة وتعديل بوردات">مهندس صيانة وتعديل بوردات</p></article>
+          <article class="card instructor"><div class="avatar">yo</div><h3>م.  يوسف</h3><p data-key="أخصائي فك حمايات وتشفير">أخصائي فك حمايات وتشفير</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="text-align:center;margin-inline:auto">
+          <span class="eyebrow" data-key="المجتمع">المجتمع</span>
+          <h2 data-key="فنيون حقيقيون. نتائج ممتازة في الورشة.">فنيون حقيقيون. نتائج ممتازة في الورشة.</h2>
+        </div>
+        <div class="grid testimonials">
+          <article class="card quote"><p data-key="كورس UFS مكنني من معالجة أجهزة سامسونج وشاومي الميتة التي كانت ترفض السوفت وير العادي.">“كورس UFS مكنني من معالجة أجهزة سامسونج وشاومي الميتة التي كانت ترفض السوفت وير العادي.”</p><footer><b>محمود مصطفى</b> · صاحب محل صيانة</footer></article>
+          <article class="card quote"><p data-key="تعلمت طريقة توصيل ISP بالشكل الصحيح ودون حرق الأيسيهات أو تلف مسارات الفولت.">“تعلمت طريقة توصيل ISP بالشكل الصحيح ودون حرق الأيسيهات أو تلف مسارات الفولت.”</p><footer><b>حسن العبد</b> · فني سوفت وير</footer></article>
+          <article class="card quote"><p data-key="التدريب على بوكس EasyJTAG Pro كان أفضل استثمار قمت به لتطوير ورشتي.">“التدريب على بوكس EasyJTAG Pro كان أفضل استثمار قمت به لتطوير ورشتي.”</p><footer><b>كريم علي</b> · فني صيانة محمول</footer></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head" style="text-align:center;margin-inline:auto">
+          <span class="eyebrow" data-key="العضوية">العضوية</span>
+          <h2 data-key="حساب واحد. الوصول لكل الكورسات.">حساب واحد. الوصول لكل الكورسات.</h2>
+          <p data-key="اختر الخطة المناسبة لورشتك واحصل على تحديثات مستمرة مع كل ثغرة وبوكس جديد.">اختر الخطة المناسبة لورشتك واحصل على تحديثات مستمرة مع كل ثغرة وبوكس جديد.</p>
+        </div>
+        <div class="grid pricing">
+          <article class="card plan">
+            <h3 data-key="الاشتراك الشهري">الاشتراك الشهري</h3>
+            <div class="amount">$25<small data-key="شهريًا">/شهريًا</small></div>
+            <ul>
+              <li data-key="وصول لكافة الكورسات المتاحة">وصول لكافة الكورسات المتاحة</li>
+              <li data-key="لوحة متابعة تقدم الفني">لوحة متابعة تقدم الفني</li>
+              <li data-key="تحديثات السوفت وير الشهرية">تحديثات السوفت وير الشهرية</li>
+              <li data-key="شهادات إتمام الدورة">شهادات إتمام الدورة</li>
+            </ul>
+            <button class="btn" data-key="اختر الشهري" onclick="openAuth('signup')">اختر الشهري</button>
+          </article>
+          <article class="card plan featured">
+            <span class="badge green popular" data-key="الأكثر شعبية">الأكثر شعبية</span>
+            <h3 data-key="الاشتراك السنوي">الاشتراك السنوي</h3>
+            <div class="amount">$199<small data-key="سنويًا">/سنويًا</small></div>
+            <ul>
+              <li data-key="كل مميزات الاشتراك الشهري">كل مميزات الاشتراك الشهري</li>
+              <li data-key="دعم فني مباشر للحالات الصعبة">دعم فني مباشر للحالات الصعبة</li>
+              <li data-key="مجموعة ملفات DUMP مجاناً">مجموعة ملفات DUMP مجاناً</li>
+              <li data-key="خصومات على الأدوات والبرمجيات">خصومات على الأدوات والبرمجيات</li>
+              <li data-key="توفير أكثر من 35%">توفير أكثر من 35%</li>
+            </ul>
+            <button class="btn primary" data-key="اختر السنوي" onclick="openAuth('signup')">اختر السنوي</button>
+          </article>
+          <article class="card plan">
+            <h3 data-key="اشتراك الورش والفرق">اشتراك الورش والفرق</h3>
+            <div class="amount" data-key="مخصص">مخصص</div>
+            <ul>
+              <li data-key="إدارة عدة فنيين بحساب واحد">إدارة عدة فنيين بحساب واحد</li>
+              <li data-key="تحليلات تقييم أداء الفنيين">تحليلات تقييم أداء الفنيين</li>
+              <li data-key="جلسات زوم خاصة للورشة">جلسات زوم خاصة للورشة</li>
+              <li data-key="دعم ممتازي وحصري">دعم ممتازي وحصري</li>
+            </ul>
+            <button class="btn" data-key="تواصل مع المبيعات" onclick="toast('سيتم التواصل معك لتجهيز خطة الورشة.')">تواصل مع المبيعات</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head" style="text-align:center;margin-inline:auto">
+          <span class="eyebrow" data-key="الأسئلة الشائعة">الأسئلة الشائعة</span>
+          <h2 data-key="إجابات على أسئلتك.">إجابات على أسئلتك.</h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item"><div class="faq-q" data-key="هل أحتاج لامتلاك بوكسات جيل جديد قبل البدء؟">هل أحتاج لامتلاك بوكسات جيل جديد قبل البدء؟<span>+</span></div><div class="faq-a"><p data-key="يمكنك البدء بكورسات السوفت وير والتفليش بدون بوكسات، بينما تحتاج لكورسات الذواكر المتقدمة لبوكس مثل EasyJTAG Plus أو Medusa Pro II للاستفادة العملية الكاملة.">يمكنك البدء بكورسات السوفت وير والتفليش بدون بوكسات، بينما تحتاج لكورسات الذواكر المتقدمة لبوكس مثل EasyJTAG Plus أو Medusa Pro II للاستفادة العملية الكاملة.</p></div></div>
+          <div class="faq-item"><div class="faq-q" data-key="هل تشمل الكورسات ملفات Dump سليمة للتجربة؟">هل تشمل الكورسات ملفات Dump سليمة للتجربة؟<span>+</span></div><div class="faq-a"><p data-key="نعم، توفر الأكاديمية مكتبة ملفات Dump مجربة ومضمونة لأغلب أجهزة سامسونج وشاومي وهواوي لمشتركي الأكاديمية.">نعم، توفر الأكاديمية مكتبة ملفات Dump مجربة ومضمونة لأغلب أجهزة سامسونج وشاومي وهواوي لمشتركي الأكاديمية.</p></div></div>
+          <div class="faq-item"><div class="faq-q" data-key="كيف يتم شرح التوصيل الدقيق لنقاط ISP؟">كيف يتم شرح التوصيل الدقيق لنقاط ISP؟<span>+</span></div><div class="faq-a"><p data-key="يتم الشرح بواسطة كاميرات مجهرية (Microscope HD) تظهر دقة الصولدرينغ ونقاط CLK, CMD, DAT0 مع توضيح الصور عالية الدقة للنقاط.">يتم الشرح بواسطة كاميرات مجهرية (Microscope HD) تظهر دقة الصولدرينغ ونقاط CLK, CMD, DAT0 مع توضيح الصور عالية الدقة للنقاط.</p></div></div>
+          <div class="faq-item"><div class="faq-q" data-key="هل توجد شهادة بعد إتمام المستوى الاحترافي؟">هل توجد شهادة بعد إتمام المستوى الاحترافي؟<span>+</span></div><div class="faq-a"><p data-key="نعم، بعد النجاح في الاختبار العملي للمستوى الاحترافي تمنح الأكاديمية شهادة كفاءة معتمدة برقم تتبع ذكي.">نعم، بعد النجاح في الاختبار العملي للمستوى الاحترافي تمنح الأكاديمية شهادة كفاءة معتمدة برقم تتبع ذكي.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <span class="eyebrow" data-key="جاهز للتطوير">جاهز للتطوير</span>
+            <h2 data-key="طوّر مستوى ورشتك اليوم.">طوّر مستوى ورشتك اليوم.</h2>
+            <p data-key="انضم لأكبر منصة متخصصة في سوفت وير وتعديل ذواكر الهواتف في العالم العربي.">انضم لأكبر منصة متخصصة في سوفت وير وتعديل ذواكر الهواتف في العالم العربي.</p>
+          </div>
+          <button class="btn primary" data-key="أنشئ حسابك الآن ←" onclick="openAuth('signup')">أنشئ حسابك الآن ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="grid footer-grid">
+          <div>
+            <a class="brand" href="#home">TORNADO<span class="cursor"></span></a>
+            <p class="muted" style="font-size:14px;margin-top:14px;max-width:300px;line-height:1.7" data-key="الأكاديمية الأولى المتخصصة في احتراف سوفت وير المحمول وبرمجة ذواكر eMMC وUFS.">الأكاديمية الأولى المتخصصة في احتراف سوفت وير المحمول وبرمجة ذواكر eMMC وUFS.</p>
+          </div>
+          <div><h4 data-key="المنصة">المنصة</h4><a href="#courses" data-key="الكورسات">الكورسات</a><a href="#pricing" data-key="الاشتراكات">الاشتراكات</a><a href="#features" data-key="المميزات">المميزات</a></div>
+          <div><h4 data-key="الأكاديمية">الأكاديمية</h4><a href="#" data-key="عن تورنيدو">عن تورنيدو</a><a href="#" data-key="تواصل معنا">تواصل معنا</a><a href="#" data-key="الوظائف">الوظائف</a></div>
+          <div><h4 data-key="القوانين">القوانين</h4><a href="#" data-key="الخصوصية">الخصوصية</a><a href="#" data-key="الشروط">الشروط</a><a href="#" data-key="سياسة الاسترداد">سياسة الاسترداد</a></div>
+        </div>
+        <div class="footer-bottom">
+          <span data-key="© 2026 TORNADO Academy. جميع الحقوق محفوظة.">© 2026 TORNADO Academy. جميع الحقوق محفوظة.</span>
+          <span class="mono">v3.0 ALUONX</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="overlay" id="authOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authTitle" data-key="إنشاء حساب">إنشاء حساب</h3>
+        <button class="close" onclick="closeAuth()">×</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="signupTab" onclick="setAuth('signup')" data-key="إنشاء حساب">إنشاء حساب</button>
+        <button class="tab" id="loginTab" onclick="setAuth('login')" data-key="تسجيل الدخول">تسجيل الدخول</button>
+      </div>
+      <form id="authForm">
+        <div class="field">
+          <label data-key="الاسم بالكامل">الاسم بالكامل</label>
+          <input id="authName" required placeholder="اسمك" />
+        </div>
+        <div class="field">
+          <label data-key="البريد الإلكتروني">البريد الإلكتروني</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label data-key="كلمة المرور">كلمة المرور</label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button class="btn primary" type="submit" id="authSubmit" data-key="إنشاء حساب">إنشاء حساب</button>
+      </form>
+      <div class="hint" data-key="نسخة تجريبية — لن يتم خصم مبالغ مالية أو تسجيل حساب حقيقي.">نسخة تجريبية — لن يتم خصم مبالغ مالية أو تسجيل حساب حقيقي.</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="container dash-layout">
+      <aside class="card sidebar">
+        <a class="brand" href="#" onclick="showSite()">TORNADO<span class="cursor"></span></a>
+        <div style="height:16px"></div>
+        <div class="side-link active" data-panel="overview"><span data-key="نظرة عامة">▦ نظرة عامة</span></div>
+        <div class="side-link" data-panel="mycourses"><span data-key="كورساتي">▤ كورساتي</span></div>
+        <div class="side-link" data-panel="certificates"><span data-key="الشهادات">◇ الشهادات</span></div>
+        <div class="side-link" data-panel="achievements"><span data-key="الإنجازات">★ الإنجازات</span></div>
+        <div class="side-link" data-panel="bookmarks"><span data-key="المحفوظات">▱ المحفوظات</span></div>
+        <div class="side-link" data-panel="downloads"><span data-key="ملفات DUMP والبرامج">⇩ ملفات DUMP والبرامج</span></div>
+        <div class="side-link" data-panel="notifications"><span data-key="الإشعارات">◉ الإشعارات</span></div>
+        <div class="side-link" data-panel="settings"><span data-key="الإعدادات">⚙ الإعدادات</span></div>
+        <div style="margin-top:auto;padding-top:20px">
+          <button class="btn small" style="width:100%" onclick="showSite()" data-key="العودة للموقع">← العودة للموقع</button>
+        </div>
+      </aside>
+      <main class="dash-main">
+        <div class="dash-head">
+          <div>
+            <span class="eyebrow" data-key="لوحة الفني">لوحة الفني</span>
+            <h1 data-key="مرحبًا بعودتك، علي.">مرحبًا بعودتك، علي.</h1>
+          </div>
+          <button class="btn primary small" onclick="toast('سيتم فتح مشغل الدورة العملية.')" data-key="متابعة التعلم ←">متابعة التعلم ←</button>
+        </div>
+        <div class="grid dash-stats">
+          <div class="card dash-stat"><span data-key="كورسات قيد الدراسة">كورسات قيد الدراسة</span><strong>3</strong></div>
+          <div class="card dash-stat"><span data-key="كورسات مكتملة">كورسات مكتملة</span><strong>9</strong></div>
+          <div class="card dash-stat"><span data-key="ساعات التدريب">ساعات التدريب</span><strong>64</strong></div>
+          <div class="card dash-stat"><span data-key="سلسلة الحضور">سلسلة الحضور</span><strong>14 يومًا</strong></div>
+        </div>
+        <section class="hidden-panel active" id="panel-overview">
+          <div class="grid dash-columns">
+            <div class="card panel">
+              <div class="panel-head"><h3 data-key="متابعة الكورسات الحالية">متابعة الكورسات الحالية</h3><button class="btn small" data-key="عرض الكل">عرض الكل</button></div>
+              <div class="learning">
+                <div class="learning-item">
+                  <div class="course-icon">UFS</div>
+                  <div>
+                    <h4 data-key="احتراف ذواكر UFS 3.1 & 4.0">احتراف ذواكر UFS 3.1 &amp; 4.0</h4>
+                    <small data-key="الوحدة 4 · تعديل مساحات LUNs">الوحدة 4 · تعديل مساحات LUNs</small>
+                    <div class="progress" style="margin-top:7px"><span style="width:78%"></span></div>
+                  </div>
+                  <div class="pct">78%</div>
+                </div>
+                <div class="learning-item">
+                  <div class="course-icon">ISP</div>
+                  <div>
+                    <h4 data-key="لحام وتوصيل نقاط ISP المجهرية">لحام وتوصيل نقاط ISP المجهرية</h4>
+                    <small data-key="الوحدة 2 · قراءة وإصلاح ExtCSD">الوحدة 2 · قراءة وإصلاح ExtCSD</small>
+                    <div class="progress" style="margin-top:7px"><span style="width:55%"></span></div>
+                  </div>
+                  <div class="pct">55%</div>
+                </div>
+                <div class="learning-item">
+                  <div class="course-icon">EFT</div>
+                  <div>
+                    <h4 data-key="فك الحمايات وتخطي FRP الحديث">فك الحمايات وتخطي FRP الحديث</h4>
+                    <small data-key="الوحدة 3 · ثغرات السامسونج بدون مسح بيانات">الوحدة 3 · ثغرات السامسونج بدون مسح بيانات</small>
+                    <div class="progress" style="margin-top:7px"><span style="width:34%"></span></div>
+                  </div>
+                  <div class="pct">34%</div>
+                </div>
+              </div>
+            </div>
+            <div class="card panel">
+              <div class="panel-head"><h3 data-key="آخر الأنشطة والعمليات">آخر الأنشطة والعمليات</h3><span class="badge green" data-key="مباشر">مباشر</span></div>
+              <div class="activity">
+                <div class="activity-row"><b data-key="إكمال درس «قراءة Dump لجهاز Redmi Note 10»">إكمال درس «قراءة Dump لجهاز Redmi Note 10»</b><span data-key="اليوم · 11:20">اليوم · 11:20</span></div>
+                <div class="activity-row"><b data-key="الحصول على شارة «خبير توصيل ISP»">الحصول على شارة «خبير توصيل ISP»</b><span data-key="أمس">أمس</span></div>
+                <div class="activity-row"><b data-key="تنزيل ملف Dump معتمد لسامسونج A51">تنزيل ملف Dump معتمد لسامسونج A51</b><span data-key="منذ يومين">منذ يومين</span></div>
+                <div class="activity-row"><b data-key="الاشتراك في مسار «EasyJTAG Pro»">الاشتراك في مسار «EasyJTAG Pro»</b><span data-key="منذ 5 أيام">منذ 5 أيام</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="hidden-panel" id="panel-mycourses"><div class="card panel"><div class="panel-head"><h3 data-key="كورساتي">كورساتي</h3><span class="badge green" data-key="3 نشطة">3 نشطة</span></div><p class="muted" data-key="ستظهر هنا الكورسات المسجل بها الفني ونسبة إنجازه في كل مسار.">ستظهر هنا الكورسات المسجل بها الفني ونسبة إنجازه في كل مسار.</p></div></section>
+        <section class="hidden-panel" id="panel-certificates"><div class="card panel"><h3 data-key="الشهادات">الشهادات</h3><p class="muted" style="margin-top:10px" data-key="شهادات إتمام دورات برمجة الذواكر وسوفت وير المحمول.">شهادات إتمام دورات برمجة الذواكر وسوفت وير المحمول.</p></div></section>
+        <section class="hidden-panel" id="panel-achievements"><div class="card panel"><h3 data-key="الإنجازات">الإنجازات</h3><p class="muted" style="margin-top:10px" data-key="الأوسمة وشارات التفوق وتحديات إصلاح الذواكر.">الأوسمة وشارات التفوق وتحديات إصلاح الذواكر.</p></div></section>
+        <section class="hidden-panel" id="panel-bookmarks"><div class="card panel"><h3 data-key="المحفوظات">المحفوظات</h3><p class="muted" style="margin-top:10px" data-key="الدروس والمخططات المحفوظة للرجوع إليها وقت العمل بالورشة.">الدروس والمخططات المحفوظة للرجوع إليها وقت العمل بالورشة.</p></div></section>
+        <section class="hidden-panel" id="panel-downloads"><div class="card panel"><h3 data-key="ملفات DUMP والبرامج">ملفات DUMP والبرامج</h3><p class="muted" style="margin-top:10px" data-key="روابط تحميل ملفات Dump الشغالة والبرامج المحمية الخاصة بالأكاديمية.">روابط تحميل ملفات Dump الشغالة والبرامج المحمية الخاصة بالأكاديمية.</p></div></section>
+        <section class="hidden-panel" id="panel-notifications"><div class="card panel"><h3 data-key="الإشعارات">الإشعارات</h3><p class="muted" style="margin-top:10px" data-key="تحديثات الثغرات والبوكسات الجديدة وإشعارات الحساب.">تحديثات الثغرات والبوكسات الجديدة وإشعارات الحساب.</p></div></section>
+        <section class="hidden-panel" id="panel-settings"><div class="card panel"><h3 data-key="الإعدادات">الإعدادات</h3><p class="muted" style="margin-top:10px" data-key="إعدادات الحساب الشخصي، كلمة المرور، لغة الواجهة ومظهر المنصة.">إعدادات الحساب الشخصي، كلمة المرور، لغة الواجهة ومظهر المنصة.</p></div></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+  <script>
+    // ----- DATA -----
+    const COURSES = [
+      { id: 1, level: "مبتدأ", title: "أساسيات سوفت وير الهواتف" },
+      { id: 5, level: "مبتدأ", title: "تخطي حسابات FRP وMi Account" },
+      { id: 6, level: "مبتدأ", title: "احتراف UnlockTool & Pandora" },
+      { id: 10, level: "مبتدأ", title: "تعرف على أنواع وسوكتات BGA" },
+      { id: 2, level: "متوسط", title: "برمجة وإصلاح صحة eMMC" },
+      { id: 4, level: "متوسط", title: "توصيلات نقاط ISP المجهرية" },
+      { id: 7, level: "متوسط", title: "إحياء الأجهزة الميتة Dead Boot" },
+      { id: 11, level: "متوسط", title: "شرح EasyJTAG Plus & Medusa" },
+      { id: 3, level: "احترافي", title: "احتراف ذواكر UFS 2.1 & 3.1" },
+      { id: 8, level: "احترافي", title: "شبلنة ونقل المعالج والذاكرة" },
+      { id: 9, level: "احترافي", title: "إصلاح السيريال وNVRAM الفاسد" },
+      { id: 12, level: "احترافي", title: "سوفت وير الآيفون وذاكرة NAND" }
+    ];
+
+    const I18N = {
+      ar: {
+        "المميزات": "المميزات",
+        "الكورسات": "الكورسات",
+        "المدربون": "المدربون",
+        "الاشتراكات": "الاشتراكات",
+        "الأسئلة الشائعة": "الأسئلة الشائعة",
+        "تسجيل الدخول": "تسجيل الدخول",
+        "ابدأ الآن": "ابدأ الآن",
+        "منصة تعليم سوفت وير وذواكر الهواتف": "منصة تعليم سوفت وير وذواكر الهواتف",
+        "اتعلمها": "اتعلمها",
+        "بسهولة": "بسهولة",
+        "أكاديمية احترافية مخصصة لتعليم سوفت وير المحمول، برمجة ذواكر eMMC وUFS، نقاط ISP، وتخطي الحمايات وإعادة إحياء الهواتف الميتة بأحدث الأدوات والبوكسات.": "أكاديمية احترافية مخصصة لتعليم سوفت وير المحمول، برمجة ذواكر eMMC وUFS، نقاط ISP، وتخطي الحمايات وإعادة إحياء الهواتف الميتة بأحدث الأدوات والبوكسات.",
+        "ابدأ التعلم الآن ←": "ابدأ التعلم الآن ←",
+        "استكشف الكورسات": "استكشف الكورسات",
+        "فني متعلم": "فني متعلم",
+        "كورس عملي": "كورس عملي",
+        "نسبة النجاح": "نسبة النجاح",
+        "دعم فني": "دعم فني",
+        "برمجة ذواكر احترافية": "برمجة ذواكر احترافية",
+        "تطبيق عملي على البوردة": "تطبيق عملي على البوردة",
+        "متابعة الفنيين": "متابعة الفنيين",
+        "شهادات معتمدة": "شهادات معتمدة",
+        "تحديثات مستمرة للأدوات": "تحديثات مستمرة للأدوات",
+        "إمكانيات الأكاديمية": "إمكانيات الأكاديمية",
+        "كل ما يحتاجه فني السوفت وير والذواكر.": "كل ما يحتاجه فني السوفت وير والذواكر.",
+        "تم تصميم المنصة لتغطي التطبيق العملي الكامل من الأساسيات وحتى أعقد عمليات برمجة الذواكر وتبديل الأيسيهات.": "تم تصميم المنصة لتغطي التطبيق العملي الكامل من الأساسيات وحتى أعقد عمليات برمجة الذواكر وتبديل الأيسيهات.",
+        "مسارات تعلم منظمة": "مسارات تعلم منظمة",
+        "دروس مصورة خطوة بخطوة لشرح الثغرات، البوكسات، والتفليش وبرمجة الذواكر بدون التعقيدات النظرية.": "دروس مصورة خطوة بخطوة لشرح الثغرات، البوكسات، والتفليش وبرمجة الذواكر بدون التعقيدات النظرية.",
+        "توصيل وتلحيم ISP": "توصيل وتلحيم ISP",
+        "الشرح المجهري الدقيق لتوصيل نقاط CLK, CMD, DAT0 مع ضبط الفولتيات بأمان لمنع تلف البوردة.": "الشرح المجهري الدقيق لتوصيل نقاط CLK, CMD, DAT0 مع ضبط الفولتيات بأمان لمنع تلف البوردة.",
+        "إصلاح صحة الذواكر": "إصلاح صحة الذواكر",
+        "طرق معالجة Urgent وNormal لـ eMMC وتعديل مساحات اللوجيك وتغيير الـ LUNs لذواكر UFS.": "طرق معالجة Urgent وNormal لـ eMMC وتعديل مساحات اللوجيك وتغيير الـ LUNs لذواكر UFS.",
+        "إحياء الهواتف الميتة": "إحياء الهواتف الميتة",
+        "تشخيص أسباب الموت بعد التفليش الخاطئ وتمرير Eng Firmware واستعادة منطقة الحماية NVRAM/EFS.": "تشخيص أسباب الموت بعد التفليش الخاطئ وتمرير Eng Firmware واستعادة منطقة الحماية NVRAM/EFS.",
+        "استكشف": "استكشف",
+        "تصفح حسب تصنيف الصيانة.": "تصفح حسب تصنيف الصيانة.",
+        "سوفت وير وتفليش": "سوفت وير وتفليش",
+        "ذواكر eMMC": "ذواكر eMMC",
+        "ذواكر UFS": "ذواكر UFS",
+        "لحام وتوصيل ISP": "لحام وتوصيل ISP",
+        "فك التشفير والحمايات": "فك التشفير والحمايات",
+        "فك الحمايات وFRP": "فك الحمايات وFRP",
+        "البوكسات والدونجلات": "البوكسات والدونجلات",
+        "اختر مستواك وابدأ رحلة الاحتراف.": "اختر مستواك وابدأ رحلة الاحتراف.",
+        "كل المستويات في مسار واحد متكامل — من الأساسيات إلى الاحتراف الكامل.": "كل المستويات في مسار واحد متكامل — من الأساسيات إلى الاحتراف الكامل.",
+        "مبتدأ": "مبتدأ",
+        "متوسط": "متوسط",
+        "احترافي": "احترافي",
+        "مسار المبتدئين": "مسار المبتدئين",
+        "تعلم الأساسيات من الصفر — التفليش، التعريفات، FRP، وقراءة الذواكر.": "تعلم الأساسيات من الصفر — التفليش، التعريفات، FRP، وقراءة الذواكر.",
+        "مسار المتوسطين": "مسار المتوسطين",
+        "تطوير المهارات — برمجة eMMC، توصيل ISP، وإحياء الأجهزة الميتة.": "تطوير المهارات — برمجة eMMC، توصيل ISP، وإحياء الأجهزة الميتة.",
+        "مسار المحترفين": "مسار المحترفين",
+        "أعلى المستويات — UFS، شبلنة، NVRAM، وأجهزة الآيفون.": "أعلى المستويات — UFS، شبلنة، NVRAM، وأجهزة الآيفون.",
+        "كورس متكامل": "كورس متكامل",
+        "للحزمة كاملة": "للحزمة كاملة",
+        "ابدأ التعلم": "ابدأ التعلم",
+        "إنشاء حساب": "إنشاء حساب",
+        "مرحبًا بعودتك": "مرحبًا بعودتك",
+        "الاسم بالكامل": "الاسم بالكامل",
+        "اسمك": "اسمك",
+        "البريد الإلكتروني": "البريد الإلكتروني",
+        "كلمة المرور": "كلمة المرور",
+        "نسخة تجريبية — لن يتم خصم مبالغ مالية أو تسجيل حساب حقيقي.": "نسخة تجريبية — لن يتم خصم مبالغ مالية أو تسجيل حساب حقيقي.",
+        "لوحة الفني": "لوحة الفني",
+        "مرحبًا بعودتك، علي.": "مرحبًا بعودتك، علي.",
+        "متابعة التعلم ←": "متابعة التعلم ←",
+        "كورسات قيد الدراسة": "كورسات قيد الدراسة",
+        "كورسات مكتملة": "كورسات مكتملة",
+        "ساعات التدريب": "ساعات التدريب",
+        "سلسلة الحضور": "سلسلة الحضور",
+        "متابعة الكورسات الحالية": "متابعة الكورسات الحالية",
+        "عرض الكل": "عرض الكل",
+        "احتراف ذواكر UFS 3.1 & 4.0": "احتراف ذواكر UFS 3.1 & 4.0",
+        "الوحدة 4 · تعديل مساحات LUNs": "الوحدة 4 · تعديل مساحات LUNs",
+        "لحام وتوصيل نقاط ISP المجهرية": "لحام وتوصيل نقاط ISP المجهرية",
+        "الوحدة 2 · قراءة وإصلاح ExtCSD": "الوحدة 2 · قراءة وإصلاح ExtCSD",
+        "فك الحمايات وتخطي FRP الحديث": "فك الحمايات وتخطي FRP الحديث",
+        "الوحدة 3 · ثغرات السامسونج بدون مسح بيانات": "الوحدة 3 · ثغرات السامسونج بدون مسح بيانات",
+        "آخر الأنشطة والعمليات": "آخر الأنشطة والعمليات",
+        "مباشر": "مباشر",
+        "إكمال درس «قراءة Dump لجهاز Redmi Note 10»": "إكمال درس «قراءة Dump لجهاز Redmi Note 10»",
+        "اليوم · 11:20": "اليوم · 11:20",
+        "الحصول على شارة «خبير توصيل ISP»": "الحصول على شارة «خبير توصيل ISP»",
+        "أمس": "أمس",
+        "تنزيل ملف Dump معتمد لسامسونج A51": "تنزيل ملف Dump معتمد لسامسونج A51",
+        "منذ يومين": "منذ يومين",
+        "الاشتراك في مسار «EasyJTAG Pro»": "الاشتراك في مسار «EasyJTAG Pro»",
+        "منذ 5 أيام": "منذ 5 أيام",
+        "كورساتي": "كورساتي",
+        "3 نشطة": "3 نشطة",
+        "ستظهر هنا الكورسات المسجل بها الفني ونسبة إنجازه في كل مسار.": "ستظهر هنا الكورسات المسجل بها الفني ونسبة إنجازه في كل مسار.",
+        "الشهادات": "الشهادات",
+        "شهادات إتمام دورات برمجة الذواكر وسوفت وير المحمول.": "شهادات إتمام دورات برمجة الذواكر وسوفت وير المحمول.",
+        "الإنجازات": "الإنجازات",
+        "الأوسمة وشارات التفوق وتحديات إصلاح الذواكر.": "الأوسمة وشارات التفوق وتحديات إصلاح الذواكر.",
+        "المحفوظات": "المحفوظات",
+        "الدروس والمخططات المحفوظة للرجوع إليها وقت العمل بالورشة.": "الدروس والمخططات المحفوظة للرجوع إليها وقت العمل بالورشة.",
+        "ملفات DUMP والبرامج": "ملفات DUMP والبرامج",
+        "روابط تحميل ملفات Dump الشغالة والبرامج المحمية الخاصة بالأكاديمية.": "روابط تحميل ملفات Dump الشغالة والبرامج المحمية الخاصة بالأكاديمية.",
+        "الإشعارات": "الإشعارات",
+        "تحديثات الثغرات والبوكسات الجديدة وإشعارات الحساب.": "تحديثات الثغرات والبوكسات الجديدة وإشعارات الحساب.",
+        "الإعدادات": "الإعدادات",
+        "إعدادات الحساب الشخصي، كلمة المرور، لغة الواجهة ومظهر المنصة.": "إعدادات الحساب الشخصي، كلمة المرور، لغة الواجهة ومظهر المنصة.",
+        "نظرة عامة": "نظرة عامة",
+        "العودة للموقع": "العودة للموقع",
+        "المنصة": "المنصة",
+        "الأكاديمية": "الأكاديمية",
+        "عن تورنيدو": "عن تورنيدو",
+        "تواصل معنا": "تواصل معنا",
+        "الوظائف": "الوظائف",
+        "القوانين": "القوانين",
+        "الخصوصية": "الخصوصية",
+        "الشروط": "الشروط",
+        "سياسة الاسترداد": "سياسة الاسترداد",
+        "© 2026 TORNADO Academy. جميع الحقوق محفوظة.": "© 2026 TORNADO Academy. جميع الحقوق محفوظة.",
+        "الأكاديمية الأولى المتخصصة في احتراف سوفت وير المحمول وبرمجة ذواكر eMMC وUFS.": "الأكاديمية الأولى المتخصصة في احتراف سوفت وير المحمول وبرمجة ذواكر eMMC وUFS.",
+        "خبير برمجة ذواكر UFS & eMMC": "خبير برمجة ذواكر UFS & eMMC",
+        "خبير سوفت وير وبوكسات GSM": "خبير سوفت وير وبوكسات GSM",
+        "مهندس صيانة وتعديل بوردات": "مهندس صيانة وتعديل بوردات",
+        "أخصائي فك حمايات وتشفير": "أخصائي فك حمايات وتشفير",
+        "المجتمع": "المجتمع",
+        "فنيون حقيقيون. نتائج ممتازة في الورشة.": "فنيون حقيقيون. نتائج ممتازة في الورشة.",
+        "كورس UFS مكنني من معالجة أجهزة سامسونج وشاومي الميتة التي كانت ترفض السوفت وير العادي.": "“كورس UFS مكنني من معالجة أجهزة سامسونج وشاومي الميتة التي كانت ترفض السوفت وير العادي.”",
+        "تعلمت طريقة توصيل ISP بالشكل الصحيح ودون حرق الأيسيهات أو تلف مسارات الفولت.": "“تعلمت طريقة توصيل ISP بالشكل الصحيح ودون حرق الأيسيهات أو تلف مسارات الفولت.”",
+        "التدريب على بوكس EasyJTAG Pro كان أفضل استثمار قمت به لتطوير ورشتي.": "“التدريب على بوكس EasyJTAG Pro كان أفضل استثمار قمت به لتطوير ورشتي.”",
+        "العضوية": "العضوية",
+        "حساب واحد. الوصول لكل الكورسات.": "حساب واحد. الوصول لكل الكورسات.",
+        "اختر الخطة المناسبة لورشتك واحصل على تحديثات مستمرة مع كل ثغرة وبوكس جديد.": "اختر الخطة المناسبة لورشتك واحصل على تحديثات مستمرة مع كل ثغرة وبوكس جديد.",
+        "الاشتراك الشهري": "الاشتراك الشهري",
+        "شهريًا": "/شهريًا",
+        "وصول لكافة الكورسات المتاحة": "وصول لكافة الكورسات المتاحة",
+        "لوحة متابعة تقدم الفني": "لوحة متابعة تقدم الفني",
+        "تحديثات السوفت وير الشهرية": "تحديثات السوفت وير الشهرية",
+        "شهادات إتمام الدورة": "شهادات إتمام الدورة",
+        "اختر الشهري": "اختر الشهري",
+        "الاشتراك السنوي": "الاشتراك السنوي",
+        "سنويًا": "/سنويًا",
+        "كل مميزات الاشتراك الشهري": "كل مميزات الاشتراك الشهري",
+        "دعم فني مباشر للحالات الصعبة": "دعم فني مباشر للحالات الصعبة",
+        "مجموعة ملفات DUMP مجاناً": "مجموعة ملفات DUMP مجاناً",
+        "خصومات على الأدوات والبرمجيات": "خصومات على الأدوات والبرمجيات",
+        "توفير أكثر من 35%": "توفير أكثر من 35%",
+        "اختر السنوي": "اختر السنوي",
+        "اشتراك الورش والفرق": "اشتراك الورش والفرق",
+        "مخصص": "مخصص",
+        "إدارة عدة فنيين بحساب واحد": "إدارة عدة فنيين بحساب واحد",
+        "تحليلات تقييم أداء الفنيين": "تحليلات تقييم أداء الفنيين",
+        "جلسات زوم خاصة للورشة": "جلسات زوم خاصة للورشة",
+        "دعم ممتازي وحصري": "دعم ممتازي وحصري",
+        "تواصل مع المبيعات": "تواصل مع المبيعات",
+        "إجابات على أسئلتك.": "إجابات على أسئلتك.",
+        "هل أحتاج لامتلاك بوكسات جيل جديد قبل البدء؟": "هل أحتاج لامتلاك بوكسات جيل جديد قبل البدء؟",
+        "يمكنك البدء بكورسات السوفت وير والتفليش بدون بوكسات، بينما تحتاج لكورسات الذواكر المتقدمة لبوكس مثل EasyJTAG Plus أو Medusa Pro II للاستفادة العملية الكاملة.": "يمكنك البدء بكورسات السوفت وير والتفليش بدون بوكسات، بينما تحتاج لكورسات الذواكر المتقدمة لبوكس مثل EasyJTAG Plus أو Medusa Pro II للاستفادة العملية الكاملة.",
+        "هل تشمل الكورسات ملفات Dump سليمة للتجربة؟": "هل تشمل الكورسات ملفات Dump سليمة للتجربة؟",
+        "نعم، توفر الأكاديمية مكتبة ملفات Dump مجربة ومضمونة لأغلب أجهزة سامسونج وشاومي وهواوي لمشتركي الأكاديمية.": "نعم، توفر الأكاديمية مكتبة ملفات Dump مجربة ومضمونة لأغلب أجهزة سامسونج وشاومي وهواوي لمشتركي الأكاديمية.",
+        "كيف يتم شرح التوصيل الدقيق لنقاط ISP؟": "كيف يتم شرح التوصيل الدقيق لنقاط ISP؟",
+        "يتم الشرح بواسطة كاميرات مجهرية (Microscope HD) تظهر دقة الصولدرينغ ونقاط CLK, CMD, DAT0 مع توضيح الصور عالية الدقة للنقاط.": "يتم الشرح بواسطة كاميرات مجهرية (Microscope HD) تظهر دقة الصولدرينغ ونقاط CLK, CMD, DAT0 مع توضيح الصور عالية الدقة للنقاط.",
+        "هل توجد شهادة بعد إتمام المستوى الاحترافي؟": "هل توجد شهادة بعد إتمام المستوى الاحترافي؟",
+        "نعم، بعد النجاح في الاختبار العملي للمستوى الاحترافي تمنح الأكاديمية شهادة كفاءة معتمدة برقم تتبع ذكي.": "نعم، بعد النجاح في الاختبار العملي للمستوى الاحترافي تمنح الأكاديمية شهادة كفاءة معتمدة برقم تتبع ذكي.",
+        "جاهز للتطوير": "جاهز للتطوير",
+        "طوّر مستوى ورشتك اليوم.": "طوّر مستوى ورشتك اليوم.",
+        "انضم لأكبر منصة متخصصة في سوفت وير وتعديل ذواكر الهواتف في العالم العربي.": "انضم لأكبر منصة متخصصة في سوفت وير وتعديل ذواكر الهواتف في العالم العربي.",
+        "أنشئ حسابك الآن ←": "أنشئ حسابك الآن ←"
+      },
+      en: {
+        "المميزات": "Features",
+        "الكورسات": "Courses",
+        "المدربون": "Instructors",
+        "الاشتراكات": "Pricing",
+        "الأسئلة الشائعة": "FAQ",
+        "تسجيل الدخول": "Log in",
+        "ابدأ الآن": "Get started",
+        "منصة تعليم سوفت وير وذواكر الهواتف": "Mobile Repair & Memory Engineering Platform",
+        "اتعلمها": "Learn to",
+        "بسهولة": "repair",
+        "ببساطة": "program",
+        "أكاديمية احترافية مخصصة لتعليم سوفت وير المحمول، برمجة ذواكر eMMC وUFS، نقاط ISP، وتخطي الحمايات وإعادة إحياء الهواتف الميتة بأحدث الأدوات والبوكسات.": "A professional academy dedicated to phone software servicing, eMMC & UFS memory programming, ISP soldering, unlocking and dead boot recovery using modern tools.",
+        "ابدأ التعلم الآن ←": "Start learning now →",
+        "استكشف الكورسات": "Explore courses",
+        "فني متعلم": "Learners",
+        "كورس عملي": "Courses",
+        "نسبة النجاح": "Success Rate",
+        "دعم فني": "Support",
+        "برمجة ذواكر احترافية": "PRO MEMORY PROGRAMMING",
+        "تطبيق عملي على البوردة": "HARDWARE LABS",
+        "متابعة الفنيين": "TECH MENTORSHIP",
+        "شهادات معتمدة": "CERTIFICATES",
+        "تحديثات مستمرة للأدوات": "UPDATED TOOLS",
+        "إمكانيات الأكاديمية": "Academy Capabilities",
+        "كل ما يحتاجه فني السوفت وير والذواكر.": "Everything a phone repair tech needs.",
+        "تم تصميم المنصة لتغطي التطبيق العملي الكامل من الأساسيات وحتى أعقد عمليات برمجة الذواكر وتبديل الأيسيهات.": "The platform is designed to cover the complete practical application from basics to the most complex memory programming and IC swapping operations.",
+        "مسارات تعلم منظمة": "Structured Learning Paths",
+        "دروس مصورة خطوة بخطوة لشرح الثغرات، البوكسات، والتفليش وبرمجة الذواكر بدون التعقيدات النظرية.": "Step-by-step video lessons explaining exploits, boxes, flashing, and memory programming without theoretical complexities.",
+        "توصيل وتلحيم ISP": "ISP Soldering & Connections",
+        "الشرح المجهري الدقيق لتوصيل نقاط CLK, CMD, DAT0 مع ضبط الفولتيات بأمان لمنع تلف البوردة.": "Microscopic precision for CLK, CMD, DAT0 points with safe voltage adjustments to prevent board damage.",
+        "إصلاح صحة الذواكر": "Memory Health Repair",
+        "طرق معالجة Urgent وNormal لـ eMMC وتعديل مساحات اللوجيك وتغيير الـ LUNs لذواكر UFS.": "Methods for Urgent/Normal eMMC processing, logical space adjustments, and LUN modifications for UFS memories.",
+        "إحياء الهواتف الميتة": "Dead Phone Recovery",
+        "تشخيص أسباب الموت بعد التفليش الخاطئ وتمرير Eng Firmware واستعادة منطقة الحماية NVRAM/EFS.": "Diagnosing causes of death after wrong flashing, loading Engineering Firmware, and restoring NVRAM/EFS protection areas.",
+        "استكشف": "Explore",
+        "تصفح حسب تصنيف الصيانة.": "Browse by repair category.",
+        "سوفت وير وتفليش": "Software & Flashing",
+        "ذواكر eMMC": "eMMC Memory",
+        "ذواكر UFS": "UFS Memory",
+        "لحام وتوصيل ISP": "ISP Soldering",
+        "فك التشفير والحمايات": "Decryption & Security",
+        "فك الحمايات وFRP": "FRP & Security Bypass",
+        "البوكسات والدونجلات": "Boxes & Dongles",
+        "اختر مستواك وابدأ رحلة الاحتراف.": "Choose your level and start your mastery journey.",
+        "كل المستويات في مسار واحد متكامل — من الأساسيات إلى الاحتراف الكامل.": "All levels in one integrated path — from basics to full professionalism.",
+        "مبتدأ": "Beginner",
+        "متوسط": "Intermediate",
+        "احترافي": "Professional",
+        "مسار المبتدئين": "Beginner Path",
+        "تعلم الأساسيات من الصفر — التفليش، التعريفات، FRP، وقراءة الذواكر.": "Learn basics from scratch — flashing, drivers, FRP, and memory reading.",
+        "مسار المتوسطين": "Intermediate Path",
+        "تطوير المهارات — برمجة eMMC، توصيل ISP، وإحياء الأجهزة الميتة.": "Skill development — eMMC programming, ISP soldering, and dead boot recovery.",
+        "مسار المحترفين": "Advanced Path",
+        "أعلى المستويات — UFS، شبلنة، NVRAM، وأجهزة الآيفون.": "Top levels — UFS, reballing, NVRAM, and iPhone devices.",
+        "كورس متكامل": "Integrated Course",
+        "للحزمة كاملة": "for full bundle",
+        "ابدأ التعلم": "Start Learning",
+        "إنشاء حساب": "Create account",
+        "مرحبًا بعودتك": "Welcome back",
+        "الاسم بالكامل": "Full name",
+        "اسمك": "Your name",
+        "البريد الإلكتروني": "Email",
+        "كلمة المرور": "Password",
+        "نسخة تجريبية — لن يتم خصم مبالغ مالية أو تسجيل حساب حقيقي.": "Demo version — no actual charges or real account registration.",
+        "لوحة الفني": "Technician Dashboard",
+        "مرحبًا بعودتك، علي.": "Welcome back, Ali.",
+        "متابعة التعلم ←": "Continue learning →",
+        "كورسات قيد الدراسة": "Courses in progress",
+        "كورسات مكتملة": "Completed courses",
+        "ساعات التدريب": "Training hours",
+        "سلسلة الحضور": "Attendance streak",
+        "متابعة الكورسات الحالية": "Current courses progress",
+        "عرض الكل": "View all",
+        "احتراف ذواكر UFS 3.1 & 4.0": "Mastering UFS 3.1 & 4.0 Memory",
+        "الوحدة 4 · تعديل مساحات LUNs": "Module 4 · LUN partitioning",
+        "لحام وتوصيل نقاط ISP المجهرية": "Microscopic ISP Soldering",
+        "الوحدة 2 · قراءة وإصلاح ExtCSD": "Module 2 · ExtCSD reading & repair",
+        "فك الحمايات وتخطي FRP الحديث": "Modern FRP & Security Bypass",
+        "الوحدة 3 · ثغرات السامسونج بدون مسح بيانات": "Module 3 · Samsung exploits without data wipe",
+        "آخر الأنشطة والعمليات": "Recent activities & operations",
+        "مباشر": "Live",
+        "إكمال درس «قراءة Dump لجهاز Redmi Note 10»": "Completed lesson: 'Reading Dump for Redmi Note 10'",
+        "اليوم · 11:20": "Today · 11:20",
+        "الحصول على شارة «خبير توصيل ISP»": "Earned 'ISP Soldering Expert' badge",
+        "أمس": "Yesterday",
+        "تنزيل ملف Dump معتمد لسامسونج A51": "Downloaded verified Dump for Samsung A51",
+        "منذ يومين": "2 days ago",
+        "الاشتراك في مسار «EasyJTAG Pro»": "Subscribed to 'EasyJTAG Pro' path",
+        "منذ 5 أيام": "5 days ago",
+        "كورساتي": "My Courses",
+        "3 نشطة": "3 active",
+        "ستظهر هنا الكورسات المسجل بها الفني ونسبة إنجازه في كل مسار.": "Your enrolled courses and progress percentage will appear here.",
+        "الشهادات": "Certificates",
+        "شهادات إتمام دورات برمجة الذواكر وسوفت وير المحمول.": "Certificates for memory programming and mobile software courses.",
+        "الإنجازات": "Achievements",
+        "الأوسمة وشارات التفوق وتحديات إصلاح الذواكر.": "Badges, excellence awards, and memory repair challenges.",
+        "المحفوظات": "Bookmarks",
+        "الدروس والمخططات المحفوظة للرجوع إليها وقت العمل بالورشة.": "Saved lessons and schematics for reference during workshop work.",
+        "ملفات DUMP والبرامج": "Dumps & Software",
+        "روابط تحميل ملفات Dump الشغالة والبرامج المحمية الخاصة بالأكاديمية.": "Links to working Dump files and protected academy software.",
+        "الإشعارات": "Notifications",
+        "تحديثات الثغرات والبوكسات الجديدة وإشعارات الحساب.": "Exploit updates, new boxes, and account notifications.",
+        "الإعدادات": "Settings",
+        "إعدادات الحساب الشخصي، كلمة المرور، لغة الواجهة ومظهر المنصة.": "Personal account settings, password, interface language, and platform appearance.",
+        "نظرة عامة": "Overview",
+        "العودة للموقع": "Back to site",
+        "المنصة": "Platform",
+        "الأكاديمية": "Academy",
+        "عن تورنيدو": "About Tornado",
+        "تواصل معنا": "Contact Us",
+        "الوظائف": "Jobs",
+        "القوانين": "Legal",
+        "الخصوصية": "Privacy",
+        "الشروط": "Terms",
+        "سياسة الاسترداد": "Refund Policy",
+        "© 2026 TORNADO Academy. جميع الحقوق محفوظة.": "© 2026 TORNADO Academy. All rights reserved.",
+        "الأكاديمية الأولى المتخصصة في احتراف سوفت وير المحمول وبرمجة ذواكر eMMC وUFS.": "The first academy specialized in mobile software professionalism and eMMC/UFS memory programming.",
+        "خبير برمجة ذواكر UFS & eMMC": "UFS & eMMC Memory Expert",
+        "خبير سوفت وير وبوكسات GSM": "Software & GSM Boxes Expert",
+        "مهندس صيانة وتعديل بوردات": "Board Repair & Modification Engineer",
+        "أخصائي فك حمايات وتشفير": "Security Bypass & Decryption Specialist",
+        "المجتمع": "Community",
+        "فنيون حقيقيون. نتائج ممتازة في الورشة.": "Real technicians. Excellent workshop results.",
+        "كورس UFS مكنني من معالجة أجهزة سامسونج وشاومي الميتة التي كانت ترفض السوفت وير العادي.": "“The UFS course enabled me to handle dead Samsung and Xiaomi devices that refused normal software.”",
+        "تعلمت طريقة توصيل ISP بالشكل الصحيح ودون حرق الأيسيهات أو تلف مسارات الفولت.": "“I learned the correct ISP connection method without burning ICs or damaging voltage paths.”",
+        "التدريب على بوكس EasyJTAG Pro كان أفضل استثمار قمت به لتطوير ورشتي.": "“Training on EasyJTAG Pro was the best investment I made to develop my workshop.”",
+        "العضوية": "Membership",
+        "حساب واحد. الوصول لكل الكورسات.": "One account. Access to all courses.",
+        "اختر الخطة المناسبة لورشتك واحصل على تحديثات مستمرة مع كل ثغرة وبوكس جديد.": "Choose the right plan for your workshop and get continuous updates with every new exploit and box.",
+        "الاشتراك الشهري": "Monthly Subscription",
+        "شهريًا": "/month",
+        "وصول لكافة الكورسات المتاحة": "Access to all available courses",
+        "لوحة متابعة تقدم الفني": "Technician progress dashboard",
+        "تحديثات السوفت وير الشهرية": "Monthly software updates",
+        "شهادات إتمام الدورة": "Course completion certificates",
+        "اختر الشهري": "Choose monthly",
+        "الاشتراك السنوي": "Annual Subscription",
+        "سنويًا": "/year",
+        "كل مميزات الاشتراك الشهري": "All monthly subscription features",
+        "دعم فني مباشر للحالات الصعبة": "Direct technical support for difficult cases",
+        "مجموعة ملفات DUMP مجاناً": "Free DUMP files collection",
+        "خصومات على الأدوات والبرمجيات": "Discounts on tools and software",
+        "توفير أكثر من 35%": "Save more than 35%",
+        "اختر السنوي": "Choose annual",
+        "اشتراك الورش والفرق": "Workshop & Teams Plan",
+        "مخصص": "Custom",
+        "إدارة عدة فنيين بحساب واحد": "Manage multiple technicians with one account",
+        "تحليلات تقييم أداء الفنيين": "Technician performance analytics",
+        "جلسات زوم خاصة للورشة": "Private Zoom sessions for the workshop",
+        "دعم ممتازي وحصري": "Premium exclusive support",
+        "تواصل مع المبيعات": "Contact sales",
+        "إجابات على أسئلتك.": "Answers to your questions.",
+        "هل أحتاج لامتلاك بوكسات جيل جديد قبل البدء؟": "Do I need to own new generation boxes before starting?",
+        "يمكنك البدء بكورسات السوفت وير والتفليش بدون بوكسات، بينما تحتاج لكورسات الذواكر المتقدمة لبوكس مثل EasyJTAG Plus أو Medusa Pro II للاستفادة العملية الكاملة.": "You can start with software and flashing courses without boxes, while advanced memory courses require a box like EasyJTAG Plus or Medusa Pro II for full practical benefit.",
+        "هل تشمل الكورسات ملفات Dump سليمة للتجربة؟": "Do the courses include valid Dump files for practice?",
+        "نعم، توفر الأكاديمية مكتبة ملفات Dump مجربة ومضمونة لأغلب أجهزة سامسونج وشاومي وهواوي لمشتركي الأكاديمية.": "Yes, the academy provides a library of proven and guaranteed Dump files for most Samsung, Xiaomi, and Huawei devices for academy subscribers.",
+        "كيف يتم شرح التوصيل الدقيق لنقاط ISP؟": "How is the precise connection of ISP points explained?",
+        "يتم الشرح بواسطة كاميرات مجهرية (Microscope HD) تظهر دقة الصولدرينغ ونقاط CLK, CMD, DAT0 مع توضيح الصور عالية الدقة للنقاط.": "Explanation is done using HD microscope cameras showing soldering precision and CLK, CMD, DAT0 points with high-resolution images.",
+        "هل توجد شهادة بعد إتمام المستوى الاحترافي؟": "Is there a certificate after completing the professional level?",
+        "نعم، بعد النجاح في الاختبار العملي للمستوى الاحترافي تمنح الأكاديمية شهادة كفاءة معتمدة برقم تتبع ذكي.": "Yes, after passing the practical test for the professional level, the academy grants an accredited competency certificate with a smart tracking number.",
+        "جاهز للتطوير": "Ready to grow",
+        "طوّر مستوى ورشتك اليوم.": "Elevate your workshop level today.",
+        "انضم لأكبر منصة متخصصة في سوفت وير وتعديل ذواكر الهواتف في العالم العربي.": "Join the largest specialized platform for phone software and memory modification in the Arab world.",
+        "أنشئ حسابك الآن ←": "Create your account now →"
+      }
+    };
+
+    // ----- CORE FUNCTIONS -----
+    function renderBundles() {
+      const beginner = COURSES.filter(c => c.level === "مبتدأ");
+      const intermediate = COURSES.filter(c => c.level === "متوسط");
+      const advanced = COURSES.filter(c => c.level === "احترافي");
+      document.getElementById('beginnerList').innerHTML = beginner.map(c => `<li>${c.title}</li>`).join('');
+      document.getElementById('intermediateList').innerHTML = intermediate.map(c => `<li>${c.title}</li>`).join('');
+      document.getElementById('advancedList').innerHTML = advanced.map(c => `<li>${c.title}</li>`).join('');
+    }
+
+    function enrollBundle(level) {
+      const map = { beginner: 'مبتدأ', intermediate: 'متوسط', advanced: 'احترافي' };
+      const lvl = map[level] || level;
+      const count = COURSES.filter(c => c.level === lvl).length;
+      const isAr = document.documentElement.lang === 'ar';
+      toast(isAr ? `تم فتح مسار ${lvl} — ${count} كورس متكامل` : `Opened ${lvl} path — ${count} integrated courses`);
+    }
+
+    function filterCategory(cat) {
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+      const isAr = document.documentElement.lang === 'ar';
+      toast(isAr ? `تم التصفية حسب: ${cat}` : `Filtered by: ${cat}`);
+    }
+
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.getElementById('toastWrap').appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // ----- AUTH -----
+    let currentAuth = 'signup';
+
+    function openAuth(type) { setAuth(type);
+      document.getElementById('authOverlay').classList.add('open'); }
+
+    function closeAuth() { document.getElementById('authOverlay').classList.remove('open'); }
+
+    function setAuth(type) {
+      currentAuth = type;
+      const isAr = document.documentElement.lang === 'ar';
+      document.getElementById('authTitle').textContent = type === 'signup' ? (isAr ? 'إنشاء حساب' : 'Create account') : (isAr ?
+        'مرحبًا بعودتك' : 'Welcome back');
+      document.getElementById('authSubmit').textContent = type === 'signup' ? (isAr ? 'إنشاء حساب' : 'Create account') : (isAr ?
+        'تسجيل الدخول' : 'Log in');
+      document.getElementById('authName').parentElement.classList.toggle('hidden', type === 'login');
+      document.getElementById('signupTab').classList.toggle('active', type === 'signup');
+      document.getElementById('loginTab').classList.toggle('active', type === 'login');
+    }
+
+    document.getElementById('authForm').addEventListener('submit', e => {
+      e.preventDefault();
+      closeAuth();
+      showDashboard();
+      const isAr = document.documentElement.lang === 'ar';
+      toast(isAr ? 'تم إنشاء الحساب التجريبي بنجاح.' : 'Account prototype created.');
+    });
+
+    function showDashboard() {
+      document.getElementById('publicSite').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function showSite() {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('publicSite').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    // ----- DASHBOARD SIDEBAR -----
+    document.querySelectorAll('.side-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.side-link').forEach(x => x.classList.remove('active'));
+        link.classList.add('active');
+        document.querySelectorAll('.hidden-panel').forEach(x => x.classList.remove('active'));
+        const panel = document.getElementById('panel-' + link.dataset.panel);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // ----- FAQ -----
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+    });
+
+    // ----- THEME -----
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const root = document.documentElement;
+      const light = root.dataset.theme === 'light';
+      root.dataset.theme = light ? 'dark' : 'light';
+      localStorage.setItem('tornado-theme', root.dataset.theme);
+    });
+    if (localStorage.getItem('tornado-theme')) {
+      document.documentElement.dataset.theme = localStorage.getItem('tornado-theme');
+    }
+
+    // ----- NAV SCROLL -----
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', scrollY > 10);
+    });
+
+    // ----- MOBILE MENU -----
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      toast(document.documentElement.lang === 'ar' ? 'يمكن توسيع القائمة في شاشات الموبايل.' : 'Mobile menu expanded.');
+    });
+
+    // ----- CLOSE MODAL ON BACKDROP -----
+    document.getElementById('authOverlay').addEventListener('click', e => {
+      if (e.target.id === 'authOverlay') closeAuth();
+    });
+
+    // ----- I18N -----
+    function translatePage(lang) {
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        const translation = I18N[lang] && I18N[lang][key];
+        if (translation) {
+          if (el.children.length > 0) {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(node => {
+              const text = node.textContent.trim();
+              if (text && I18N[lang] && I18N[lang][text]) {
+                node.textContent = node.textContent.replace(text, I18N[lang][text]);
+              }
+            });
+          } else {
+            el.textContent = translation;
+          }
+        }
+      });
+      const authTitle = document.getElementById('authTitle');
+      if (authTitle) {
+        const key = authTitle.getAttribute('data-key') || (currentAuth === 'signup' ? 'إنشاء حساب' : 'مرحبًا بعودتك');
+        const t = I18N[lang] && I18N[lang][key];
+        if (t) authTitle.textContent = t;
+      }
+      const authSubmit = document.getElementById('authSubmit');
+      if (authSubmit) {
+        const key = authSubmit.getAttribute('data-key') || (currentAuth === 'signup' ? 'إنشاء حساب' : 'تسجيل الدخول');
+        const t = I18N[lang] && I18N[lang][key];
+        if (t) authSubmit.textContent = t;
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      localStorage.setItem('tornado-language', lang);
+      translatePage(lang);
+      renderBundles();
+    }
+
+    function toggleLanguage() {
+      const next = document.documentElement.lang === 'ar' ? 'en' : 'ar';
+      setLanguage(next);
+      toast(next === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+    }
+    document.getElementById('langBtn').addEventListener('click', toggleLanguage);
+
+    // ----- INIT -----
+    const savedLang = localStorage.getItem('tornado-language') || 'ar';
+    setLanguage(savedLang);
+    renderBundles();
+
+    // OVERLAY
+    document.addEventListener('DOMContentLoaded', () => {
+      const overlay = document.getElementById('introOverlay');
+      setTimeout(() => {
+        overlay.classList.add('hide');
+        setTimeout(() => overlay.remove(), 1200);
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
